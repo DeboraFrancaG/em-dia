@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Principal</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="container">
+
+    <header class="topo">
+      <div>
+        <h1>Olá, empreendedor(a)</h1>
+        <p>Aqui está o que importa hoje.</p>
+      </div>
+      <div class="data" id="data-hoje"></div>
+    </header>
+
+    <section class="resumo">
+      <article class="card tarefas">
+        <div class="tarefas-topo">
+          <h2>Tarefas de hoje</h2>
+          <span id="contador-tarefas"></span>
+        </div>
+        <div id="lista-tarefas"></div>
+      </article>
+
+      <div class="metricas">
+        <article class="card metrica destaque">
+          <span>Vendido</span>
+          <strong id="vendido-valor">R$ 00.000,00</strong>
+          <small id="vendido-qtd">00 produtos</small>
+        </article>
+        <article class="card metrica">
+          <span>Falta vender</span>
+          <strong id="falta-vender">R$ 00.000,00</strong>
+        </article>
+        <article class="card metrica">
+          <span>Falta receber</span>
+          <strong id="falta-receber">R$ 00.000,00</strong>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="titulo-secao">Acesso rápido</h2>
+      <nav class="navegacao" id="navegacao" aria-label="Navegação principal"></nav>
+    </section>
+
+  </main>
+  
+<script src="../compartilhado/dados-tarefas.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

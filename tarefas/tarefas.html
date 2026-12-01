@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarefas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="tarefas.css">
+</head>
+<body>
+  <main class="container">
+
+    <header class="topo">
+      <div>
+        <a class="voltar" href="../dashboard/dashboard.html">Voltar para o painel</a>
+        <h1>Tarefas</h1>
+      </div>
+      <div class="resumo-topo">
+        <p id="resumo-texto"></p>
+        <div class="barra"><div id="barra-progresso"></div></div>
+        <p id="resumo-atrasadas" class="alerta-texto"></p>
+      </div>
+    </header>
+
+    <!-- Formulário para adicionar tarefa -->
+    <form id="form-tarefa" class="card form">
+      <label class="campo campo-nome">Nova tarefa
+        <input id="f-nome" type="text" placeholder="Ex.: Conferir estoque" maxlength="80" required>
+      </label>
+      <label class="campo">Campo
+        <select id="f-periodo">
+          <option value="diaria">Diária</option>
+          <option value="semanal">Semanal</option>
+          <option value="mensal">Mensal</option>
+        </select>
+      </label>
+      <label class="campo">Prazo
+        <input id="f-prazo" type="date" required>
+      </label>
+      <label class="campo">Prioridade
+        <select id="f-prioridade">
+          <option value="alta">Alta</option>
+          <option value="media" selected>Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+      </label>
+      <button type="submit" class="btn">Adicionar</button>
+    </form>
+
+    <!-- Filtros -->
+    <div class="filtros" role="group" aria-label="Filtrar tarefas">
+      <button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+      <button type="button" class="chip" data-filtro="atrasadas" aria-pressed="false">Atrasadas</button>
+      <button type="button" class="chip" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+    </div>
+
+    <!-- Os três campos da planilha -->
+    <section class="card bloco">
+      <h2>Diárias</h2>
+      <div class="linha cabecalho"><span></span><span>Tarefa</span><span>Prazo</span><span>Prioridade</span><span>Status</span><span>Ações</span></div>
+      <div id="lista-diaria"></div>
+    </section>
+
+    <section class="card bloco">
+      <h2>Semanais</h2>
+      <div class="linha cabecalho"><span></span><span>Tarefa</span><span>Prazo</span><span>Prioridade</span><span>Status</span><span>Ações</span></div>
+      <div id="lista-semanal"></div>
+    </section>
+
+    <section class="card bloco">
+      <h2>Mensais</h2>
+      <div class="linha cabecalho"><span></span><span>Tarefa</span><span>Prazo</span><span>Prioridade</span><span>Status</span><span>Ações</span></div>
+      <div id="lista-mensal"></div>
+    </section>
+
+    <!-- Aviso de exclusão com opção de desfazer -->
+    <div id="aviso" class="aviso" role="status" hidden>
+      <span id="aviso-texto"></span>
+      <button type="button" id="aviso-desfazer">Desfazer</button>
+    </div>
+
+  </main>
+
+  <!-- A ordem importa: primeiro os dados, depois a tela -->
+  <script src="../compartilhado/dados-tarefas.js"></script>
+  <script src="tarefas.js"></script>
+</body>
+</html>

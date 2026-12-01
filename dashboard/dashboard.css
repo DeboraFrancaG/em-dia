@@ -1,0 +1,330 @@
+/* =====================================================
+   VARIÁVEIS
+   Guardam as cores e valores usados no arquivo todo.
+   Para mudar uma cor do site inteiro, altere só aqui.
+   Uso: var(--nome)
+   ===================================================== */
+:root {
+  --fundo: #F8F6FD;
+  --branco: #FFFFFF;
+  --texto: #2B2145;
+  --texto-suave: #5E5478;
+  --lilas: #E4DAF8;
+  --lilas-escuro: #4A2F93;
+  --roxo: #6B46C1;
+  --sombra: 0 2px 16px rgba(91, 63, 166, 0.08);
+  --raio-card: 28px;
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+/* box-sizing: padding e borda entram na largura total do elemento */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+/* Botões não herdam a fonte sozinhos, por isso o "inherit" */
+button { font-family: inherit; cursor: pointer; }
+
+/* Centraliza o conteúdo e limita a largura; gap = espaço entre as seções.
+   O padding de baixo (120px) evita que o botão da IA cubra o conteúdo. */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 48px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* =====================================================
+   TOPO
+   ===================================================== */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* em tela pequena, a data desce para a linha de baixo */
+  gap: 12px;
+}
+.topo h1 { margin: 0; font-size: 32px; font-weight: 800; }
+.topo p  { margin: 4px 0 0; color: var(--texto-suave); }
+
+.data {
+  background: #EDE6FB;
+  color: var(--lilas-escuro);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px; /* valor alto = formato de pílula */
+}
+
+/* =====================================================
+   CARDS (base compartilhada)
+   Tarefas e métricas usam esta mesma aparência.
+   ===================================================== */
+.card {
+  background: var(--branco);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra);
+}
+
+/* Duas colunas: tarefas ocupa o dobro de largura das métricas (2fr / 1fr) */
+.resumo {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* =====================================================
+   TAREFAS DE HOJE
+   ===================================================== */
+.tarefas {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0; /* impede o card de "estourar" a coluna do grid */
+}
+.tarefas-topo { display: flex; justify-content: space-between; align-items: center; }
+.tarefas h2 { margin: 0; font-size: 20px; font-weight: 800; }
+#contador-tarefas { font-size: 14px; font-weight: 700; color: var(--texto-suave); }
+#lista-tarefas { display: flex; flex-direction: column; gap: 12px; }
+
+.tarefa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--fundo);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tarefa input { width: 22px; height: 22px; accent-color: var(--roxo); }
+/* "+" pega o span logo depois do checkbox marcado: risca o texto da tarefa concluída */
+.tarefa input:checked + span { text-decoration: line-through; color: var(--texto-suave); }
+
+/* TAREFA ATRASADA: fundo vermelho que pisca de leve.
+   O fundo alterna suavemente entre dois tons (não liga e desliga). */
+.tarefa.atrasada {
+  background: #FDECEC;
+  color: #9B1C1C;
+  animation: piscar 2.4s ease-in-out infinite; /* nome | duração | suavidade | repete sempre */
+}
+/* margin-left: auto empurra a etiqueta "Atrasada" para a direita da linha */
+.etiqueta-atrasada { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 800; }
+
+@keyframes piscar {
+  0%, 100% { background: #FDECEC; }
+  50%      { background: #F9C9C9; }
+}
+
+/* Estado vazio: aparece quando não há tarefas no dia */
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* =====================================================
+   BOTÕES COM FUNDO ROXO
+   Regras agrupadas com vírgula: mesmo visual, escritas uma vez.
+   O hover escurece o fundo.
+   ===================================================== */
+.btn-planejar,
+.ia-form button {
+  border: 0;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.btn-planejar:hover,
+.ia-form button:hover { background: var(--lilas-escuro); }
+
+.btn-planejar { font-size: 16px; padding: 14px 28px; min-height: 48px; }
+
+/* =====================================================
+   MÉTRICAS (Vendido, Falta vender, Falta receber)
+   ===================================================== */
+.metricas { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.metrica { padding: 20px 26px; display: flex; flex-direction: column; gap: 2px; }
+.metrica span   { font-size: 14px; font-weight: 700; color: var(--texto-suave); }
+.metrica strong { font-size: 26px; font-weight: 800; }
+.metrica small  { font-size: 14px; }
+
+/* Card em destaque (Vendido): fundo roxo e texto branco */
+.metrica.destaque { background: var(--roxo); color: #fff; padding: 22px 26px; }
+.metrica.destaque span { color: #fff; opacity: .9; }
+.metrica.destaque strong { font-size: 30px; }
+
+/* =====================================================
+   NAVEGAÇÃO (4 cards retangulares: Estoque, Finanças, Pedidos, Tarefas)
+   repeat(4, 1fr) = 4 colunas de larguras iguais.
+   ===================================================== */
+.titulo-secao { margin: 0 0 20px; font-size: 20px; font-weight: 800; }
+
+.navegacao {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px; /* espaço entre os cards: diminua para aproximar, aumente para afastar */
+}
+
+/* Card retangular: ocupa toda a largura da coluna; border-radius arredonda os cantos */
+.nav-card {
+  position: relative; /* permite posicionar a bolinha dentro do card */
+  height: 120px;
+  border-radius: 24px;
+  background: var(--lilas);
+  color: var(--lilas-escuro);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none; /* tira o sublinhado do link */
+  /* transition: anima a mudança entre o estado normal e o hover */
+  transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+}
+.nav-card img { width: 34px; height: 34px; transition: filter .25s, transform .25s; }
+
+/* HOVER: fundo lilás escuro, texto branco, card sobe levemente e ganha sombra.
+   :focus-visible faz o mesmo para quem navega pelo teclado (Tab). */
+.nav-card:hover,
+.nav-card:focus-visible {
+  background: var(--lilas-escuro);
+  color: #fff;
+  outline: none;
+  transform: translateY(-4px); /* sobe 4px */
+  box-shadow: 0 10px 24px rgba(74, 47, 147, 0.28);
+}
+/* O ícone cresce um pouco no hover */
+.nav-card:hover img,
+.nav-card:focus-visible img { transform: scale(1.12); }
+
+/* Ao clicar, o card "afunda" um pouco: sensação de botão apertado */
+.nav-card:active { transform: translateY(-1px); }
+
+/* O ícone SVG é roxo; este filtro transforma em branco no hover:
+   brightness(0) deixa preto, invert(1) inverte para branco. */
+.nav-card:hover img,
+.nav-card:focus-visible img,
+.ia-botao img { filter: brightness(0) invert(1); }
+
+/* BOLINHA vermelha com o número de tarefas atrasadas (card Tarefas).
+   position: absolute = posicionada em relação ao .nav-card (que é relative). */
+.bolinha {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #C62828;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Respeita quem desativa animações no sistema (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  .nav-card, .nav-card img { transition: none; }
+  .nav-card:hover, .nav-card:focus-visible { transform: none; }
+  .tarefa.atrasada { animation: none; } /* continua vermelha, só não pisca */
+}
+
+/* =====================================================
+   BOTÃO E PAINEL DA IA
+   position: fixed = fica parado na tela mesmo com rolagem,
+   por isso aparece em todas as páginas que carregarem este CSS.
+   ===================================================== */
+.ia-botao {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 50; /* fica acima dos outros elementos */
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--roxo);
+  box-shadow: 0 6px 24px rgba(74, 47, 147, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+.ia-botao img { width: 32px; height: 32px; }
+.ia-botao:hover,
+.ia-botao:focus-visible { background: var(--lilas-escuro); outline: none; }
+
+/* O painel começa escondido (display: none).
+   O JavaScript adiciona a classe "aberto" ao clicar no botão. */
+.ia-painel {
+  position: fixed;
+  right: 28px;
+  bottom: 110px; /* logo acima do botão */
+  z-index: 50;
+  width: 340px;
+  max-width: calc(100vw - 56px); /* nunca passa da largura da tela */
+  background: var(--branco);
+  border-radius: var(--raio-card);
+  box-shadow: 0 10px 40px rgba(74, 47, 147, 0.25);
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.ia-painel.aberto { display: flex; }
+.ia-painel h3 { margin: 0; font-size: 18px; font-weight: 800; }
+
+.ia-mensagens {
+  min-height: 120px;
+  max-height: 260px;
+  overflow-y: auto; /* barra de rolagem quando houver muitas mensagens */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ia-mensagens p { margin: 0; padding: 10px 14px; border-radius: 16px; background: var(--fundo); }
+.ia-mensagens p.eu { background: var(--lilas); align-self: flex-end; } /* mensagem do usuário, à direita */
+
+.ia-form { display: flex; gap: 8px; }
+.ia-form input {
+  flex: 1; /* ocupa todo o espaço que sobra ao lado do botão */
+  min-width: 0;
+  border: 2px solid var(--lilas);
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 15px;
+}
+.ia-form button { padding: 0 20px; }
+
+/* =====================================================
+   RESPONSIVO (telas até 800px, como celulares)
+   Sobrescreve as regras acima só nessa largura.
+   ===================================================== */
+@media (max-width: 800px) {
+  .container { padding: 24px 20px 120px; }
+  .resumo { grid-template-columns: 1fr; }                /* tarefas e métricas em 1 coluna */
+  .navegacao { grid-template-columns: repeat(2, 1fr); }  /* 4 cards viram 2 por linha */
+}

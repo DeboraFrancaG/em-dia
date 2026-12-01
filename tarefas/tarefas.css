@@ -1,0 +1,183 @@
+/* =====================================================
+   VARIÁVEIS (mesmas cores da dashboard)
+   ===================================================== */
+:root {
+  --fundo: #F8F6FD;
+  --branco: #FFFFFF;
+  --texto: #2B2145;
+  --texto-suave: #5E5478;
+  --lilas: #E4DAF8;
+  --lilas-claro: #F3EEFC;
+  --lilas-escuro: #4A2F93;
+  --roxo: #6B46C1;
+  --verde-fundo: #E3F6E8;
+  --verde-texto: #1E6B3A;
+  --vermelho-fundo: #FDECEC;
+  --vermelho-forte: #F9C9C9;
+  --vermelho-texto: #9B1C1C;
+  --sombra: 0 2px 16px rgba(91, 63, 166, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+button, input, select { font-family: inherit; font-size: 15px; }
+button { cursor: pointer; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card { background: var(--branco); border-radius: 28px; box-shadow: var(--sombra); }
+
+/* =====================================================
+   TOPO E RESUMO
+   ===================================================== */
+.topo { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+.topo h1 { margin: 6px 0 0; font-size: 32px; font-weight: 800; }
+.voltar { color: var(--lilas-escuro); font-weight: 700; font-size: 14px; text-decoration: none; }
+.voltar:hover { text-decoration: underline; }
+
+.resumo-topo { min-width: 260px; display: flex; flex-direction: column; gap: 8px; }
+.resumo-topo p { margin: 0; font-weight: 700; }
+.barra { height: 12px; background: var(--lilas); border-radius: 999px; overflow: hidden; }
+#barra-progresso { height: 100%; width: 0; background: var(--roxo); border-radius: 999px; transition: width .4s; }
+.alerta-texto { color: var(--vermelho-texto); font-size: 14px; }
+
+/* =====================================================
+   FORMULÁRIO
+   ===================================================== */
+.form { padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: var(--texto-suave); }
+.campo-nome { flex: 1; min-width: 220px; }
+.campo input, .campo select {
+  height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--lilas);
+  border-radius: 14px;
+  background: var(--branco);
+  color: var(--texto);
+}
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--roxo); }
+
+.btn {
+  height: 48px; padding: 0 28px;
+  border: 0; border-radius: 999px;
+  background: var(--roxo); color: #fff; font-weight: 700;
+  transition: background .2s;
+}
+.btn:hover { background: var(--lilas-escuro); }
+
+/* =====================================================
+   FILTROS
+   ===================================================== */
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  border: 0; border-radius: 999px;
+  padding: 10px 20px;
+  background: var(--lilas); color: var(--lilas-escuro); font-weight: 700;
+  transition: background .2s, color .2s;
+}
+.chip:hover { background: #D5C6F5; }
+.chip[aria-pressed="true"] { background: var(--lilas-escuro); color: #fff; }
+
+/* =====================================================
+   PLANILHA (sem linhas horizontais)
+   A separação entre as linhas vem do ESPAÇO (gap) e do fundo
+   que muda no hover, e não de bordas.
+   ===================================================== */
+.bloco { padding: 24px 20px; }
+.bloco h2 { margin: 0 0 12px 20px; font-size: 20px; font-weight: 800; }
+.bloco > div[id^="lista-"] { display: flex; flex-direction: column; gap: 6px; }
+
+/* Todas as linhas (e o cabeçalho) usam a MESMA grade, por isso as colunas alinham.
+   48px = checkbox | 1fr = tarefa (ocupa o que sobrar) | demais colunas fixas */
+.linha {
+  display: grid;
+  grid-template-columns: 48px 1fr 80px 100px 120px 190px;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 20px;
+  min-height: 68px;
+  border-radius: 18px;
+  transition: background .2s;
+}
+.linha:not(.cabecalho):hover { background: var(--lilas-claro); }
+
+.cabecalho { min-height: 0; padding-top: 4px; padding-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--texto-suave); }
+
+.linha input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--roxo); cursor: pointer; }
+.nome { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.status { font-weight: 700; font-size: 14px; }
+
+.prio { justify-self: start; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--lilas); color: var(--lilas-escuro); }
+.prio-alta { background: var(--lilas-escuro); color: #fff; }
+.prio-baixa { background: var(--lilas-claro); color: var(--texto-suave); }
+
+.acoes { display: flex; gap: 8px; }
+.acoes button {
+  border: 2px solid var(--lilas); border-radius: 999px;
+  background: transparent; color: var(--lilas-escuro);
+  padding: 8px 16px; font-weight: 700; font-size: 14px;
+  transition: background .2s, color .2s;
+}
+.acoes button:hover:not(:disabled) { background: var(--lilas-escuro); border-color: var(--lilas-escuro); color: #fff; }
+.acoes button:disabled { opacity: .4; cursor: default; }
+
+.vazio-lista { margin: 8px 20px 4px; color: var(--texto-suave); }
+
+/* ---------- STATUS: concluída (verde) e atrasada (vermelha piscando) ---------- */
+.linha.feita { background: var(--verde-fundo); color: var(--verde-texto); }
+.linha.feita .nome { text-decoration: line-through; }
+.linha.feita .status { color: var(--verde-texto); }
+.linha.feita:hover { background: var(--verde-fundo); }
+
+.linha.atrasada { background: var(--vermelho-fundo); color: var(--vermelho-texto); animation: piscar 2.4s ease-in-out infinite; }
+.linha.atrasada:hover { background: var(--vermelho-forte); }
+
+/* O fundo alterna suavemente entre dois tons de vermelho (não liga/desliga) */
+@keyframes piscar {
+  0%, 100% { background: var(--vermelho-fundo); }
+  50%      { background: var(--vermelho-forte); }
+}
+
+/* =====================================================
+   AVISO DE EXCLUSÃO (com desfazer)
+   ===================================================== */
+.aviso {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--texto); color: #fff;
+  padding: 14px 20px; border-radius: 999px;
+  box-shadow: 0 10px 40px rgba(43, 33, 69, 0.35);
+}
+.aviso[hidden] { display: none; }
+.aviso button { border: 0; background: transparent; color: #CDB8F7; font-weight: 800; text-decoration: underline; }
+
+/* =====================================================
+   RESPONSIVO
+   ===================================================== */
+@media (max-width: 800px) {
+  .container { padding: 24px 16px 80px; }
+  .cabecalho { display: none; }
+  /* No celular: checkbox + nome na 1ª linha; o resto empilha embaixo do nome */
+  .linha { grid-template-columns: 40px 1fr; }
+  .linha > :nth-child(n+3) { grid-column: 2; }
+}
+
+/* Quem desativa animações no sistema não vê o piscar (a cor vermelha continua) */
+@media (prefers-reduced-motion: reduce) {
+  .linha.atrasada { animation: none; }
+  #barra-progresso { transition: none; }
+}
