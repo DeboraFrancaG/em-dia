@@ -1,0 +1,42 @@
+/* ===== geral.css: estilos usados em TODAS as páginas ===== */
+
+/* Cores do projeto. Mude aqui e muda no site inteiro. */
+:root {
+  --lilas: #6D4ACB;
+  --azul-escuro: #1D2330;
+  --azul-claro: #BFE0FF;
+  --azul-fundo: #EEF6FF;
+  --verde: #1F7A4D;
+  --laranja: #F59E0B;
+  --vermelho: #DC2626;
+  --texto-suave: #4A5368;
+}
+
+/* Faz a largura contar com o espaço interno (evita surpresas) */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--azul-escuro);
+  line-height: 1.5;
+}
+
+/* Botão lilás: o mesmo em todas as páginas */
+.botao {
+  display: inline-block;
+  background: var(--lilas);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 12px;
+  transition: transform 0.2s; /* anima ao passar o mouse */
+}
+.botao:hover { transform: scale(1.05); }
+
+/* Etiquetas de estoque */
+.selo { font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 99px; }
+.selo-ok { background: #DCF2E6; color: var(--verde); }
+.selo-acabando { background: #FDEBC8; color: #7A4A00; }
+.selo-falta { background: #FBD9D9; color: #B91C1C; }

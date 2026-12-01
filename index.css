@@ -1,0 +1,60 @@
+/* ===== index.css: estilos só da página inicial ===== */
+
+/* Caixa central que limita a largura do conteúdo */
+.limite { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- TOPO + DESTAQUE (fundo azul escuro) ---------- */
+.hero { background: var(--azul-escuro); color: #fff; }
+
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+.logo { font-weight: 800; font-size: 24px; }
+.logo span, .hero h1 span { color: #B9A3F5; } /* lilás claro sobre fundo escuro */
+
+.destaque { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px 0 96px; }
+.destaque-texto { flex: 1 1 400px; }
+.hero h1 { font-size: 56px; line-height: 1.05; margin: 0 0 24px; }
+.hero p { font-size: 20px; color: #C9CEDA; margin: 0 0 28px; }
+
+/* ---------- CARTÃO DE TAREFAS ---------- */
+.cartao { flex: 1 1 360px; background: #fff; color: var(--azul-escuro); border-radius: 24px; padding: 28px; }
+.cartao-topo { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.cartao-topo span { color: var(--verde); font-weight: 700; }
+
+.barra { height: 12px; background: #E3E6EC; border-radius: 99px; margin-bottom: 16px; }
+#barra { height: 12px; width: 0; background: var(--verde); border-radius: 99px; transition: width 0.3s; }
+
+.tarefa { display: flex; align-items: center; gap: 12px; background: #E6F2FF;
+  padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; }
+.tarefa input { width: 20px; height: 20px; accent-color: var(--verde); margin: 0; }
+.tarefa input:checked + span { text-decoration: line-through; opacity: 0.55; } /* risca ao marcar */
+
+.selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #E3E6EC; }
+
+/* ---------- RECURSOS (ilustração + texto) ---------- */
+.recursos { background: var(--azul-fundo); padding: 80px 24px; }
+.recursos-caixa { max-width: 1000px; margin: 0 auto; }
+.recursos h2 { font-size: 36px; text-align: center; margin: 0 0 16px; }
+.recursos h2 span { color: var(--lilas); }
+
+.bloco { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center;
+  padding: 56px 0; border-top: 1px solid var(--azul-claro); }
+.bloco:first-of-type { border-top: none; }
+.bloco.inverte { flex-direction: row-reverse; } /* troca o lado da ilustração */
+
+.circulo { flex: 0 0 280px; width: 280px; height: 280px; border-radius: 50%;
+  background: var(--azul-claro); display: flex; align-items: center; justify-content: center; }
+
+.bloco-texto { flex: 1 1 360px; }
+.bloco-texto h3 { font-size: 30px; line-height: 1.15; margin: 0 0 16px; }
+.bloco-texto p { font-size: 18px; color: var(--texto-suave); margin: 0 0 16px; }
+
+/* ---------- CHAMADA FINAL ---------- */
+.final { background: var(--lilas); border-radius: 28px; padding: 56px 32px; text-align: center; margin: 80px auto; }
+.final h2 { color: #fff; font-size: 34px; margin: 0 0 20px; }
+.final .botao { background: #fff; color: var(--azul-escuro); }
+
+/* ---------- RODAPÉ ---------- */
+.rodape { background: var(--azul-escuro); color: #C9CEDA; text-align: center; padding: 28px 24px; font-size: 14px; }
+
+/* Celular: título menor */
+@media (max-width: 600px) { .hero h1 { font-size: 38px; } }

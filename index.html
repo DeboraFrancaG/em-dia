@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Em Dia | Gestão simples para quem empreende</title>
+
+  <!-- CSS: primeiro o geral, depois o da página -->
+  <link rel="stylesheet" href="compartilhado/geral.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <!-- ========== TOPO + DESTAQUE ========== -->
+  <div class="hero">
+    <div class="limite">
+
+      <header class="topo">
+        <div class="logo">Em <span>Dia</span></div>
+        <a class="botao" href="dashboard/dashboard.html">Entrar</a>
+      </header>
+
+      <section class="destaque">
+        <div class="destaque-texto">
+          <h1>Seu negócio, <span>em dia.</span></h1>
+          <p>Estoque, pedidos e tarefas em um só lugar. Simples de usar, direto ao ponto.</p>
+          <a class="botao" href="dashboard/dashboard.html">Começar agora</a>
+        </div>
+
+        <!-- Cartão de tarefas (funciona com o index.js) -->
+        <div class="cartao">
+          <div class="cartao-topo">
+            <strong>Tarefas de hoje</strong>
+            <span id="contador"></span>
+          </div>
+          <div class="barra"><div id="barra"></div></div>
+
+          <label class="tarefa"><input type="checkbox" checked><span>Conferir estoque</span></label>
+          <label class="tarefa"><input type="checkbox"><span>Entregar pedido da Marta</span></label>
+          <label class="tarefa"><input type="checkbox"><span>Comprar embalagens</span></label>
+
+          <div class="selos">
+            <span class="selo selo-ok">8 em estoque</span>
+            <span class="selo selo-acabando">Acabando</span>
+            <span class="selo selo-falta">Em falta</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========== RECURSOS ========== -->
+  <section class="recursos">
+    <div class="recursos-caixa">
+      <h2>Como o <span>Em Dia</span> ajuda você</h2>
+
+      <!-- Bloco 1: ilustração à esquerda -->
+      <div class="bloco">
+        <div class="circulo">
+          <svg width="210" height="210" viewBox="0 0 200 200" aria-hidden="true">
+            <rect x="30" y="100" width="70" height="60" rx="8" fill="#6D4ACB"/>
+            <rect x="100" y="100" width="70" height="60" rx="8" fill="#1D2330"/>
+            <rect x="65" y="42" width="70" height="60" rx="8" fill="#F59E0B"/>
+            <path d="M50 118h30M120 118h30M85 60h30" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="165" cy="45" r="18" fill="#DC2626"/>
+            <path d="M165 36v12M165 54v1" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="bloco-texto">
+          <h3>Estoque sempre sob controle</h3>
+          <p>Cadastre produtos e variações. O Em Dia avisa quando estiver acabando, para você nunca ser pego de surpresa.</p>
+          <a class="botao" href="estoque/estoque.html">Ver estoque</a>
+        </div>
+      </div>
+
+      <!-- Bloco 2: ilustração à direita (classe "inverte") -->
+      <div class="bloco inverte">
+        <div class="circulo">
+          <svg width="210" height="210" viewBox="0 0 200 200" aria-hidden="true">
+            <rect x="55" y="30" width="90" height="130" rx="12" fill="#fff"/>
+            <rect x="80" y="20" width="40" height="22" rx="8" fill="#6D4ACB"/>
+            <path d="M75 75h50M75 100h50M75 125h30" stroke="#1D2330" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="150" cy="150" r="24" fill="#1F7A4D"/>
+            <path d="M139 150l8 8 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="bloco-texto">
+          <h3>Pedidos que cuidam do estoque</h3>
+          <p>Registrou um pedido? A quantidade diminui sozinha. Sem papel e sem conta de cabeça.</p>
+          <a class="botao" href="pedidos/pedidos.html">Ver pedidos</a>
+        </div>
+      </div>
+
+      <!-- Bloco 3: ilustração à esquerda -->
+      <div class="bloco">
+        <div class="circulo">
+          <svg width="210" height="210" viewBox="0 0 200 200" aria-hidden="true">
+            <rect x="35" y="35" width="130" height="130" rx="16" fill="#fff"/>
+            <rect x="50" y="55" width="22" height="22" rx="6" fill="#1F7A4D"/>
+            <rect x="50" y="95" width="22" height="22" rx="6" fill="#1F7A4D"/>
+            <rect x="50" y="135" width="22" height="22" rx="6" fill="none" stroke="#6D4ACB" stroke-width="4"/>
+            <path d="M55 66l5 5 8-10M55 106l5 5 8-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M85 66h60M85 106h60M85 146h40" stroke="#1D2330" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="bloco-texto">
+          <h3>Tarefas com um clique</h3>
+          <p>Marque o que já fez e acompanhe a porcentagem da semana. Tudo em dia, do jeito simples.</p>
+          <a class="botao" href="tarefas/tarefas.html">Ver tarefas</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== CHAMADA FINAL ========== -->
+  <section class="limite">
+    <div class="final">
+      <h2>Comece hoje. É rápido.</h2>
+      <a class="botao" href="dashboard/dashboard.html">Começar agora</a>
+    </div>
+  </section>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="rodape">Em Dia · Organização simples para quem empreende</footer>
+
+  <!-- JavaScript no final, para a página carregar primeiro -->
+  <script src="index.js"></script>
+</body>
+</html>
